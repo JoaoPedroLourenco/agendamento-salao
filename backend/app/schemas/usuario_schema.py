@@ -14,3 +14,9 @@ class CadastroUsuario(BaseModel):
 class LoginUsuario(BaseModel):
   telefone: str
   senha_hash: str
+
+class AtualizarUsuario(BaseModel):
+  nome: str | None = None
+  sobrenome: str | None = None
+  telefone: str | None = None
+  senha_hash: str | None = None
