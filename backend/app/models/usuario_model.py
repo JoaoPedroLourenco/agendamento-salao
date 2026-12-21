@@ -10,10 +10,10 @@ class FuncoesUsuario(Enum):
 
 class Usuario(Base):
   __tablename__ = "usuario"
-  id_usuario = Mapped[int] = mapped_column(primary_key=True, nullable=False)
+  id_usuario = Mapped[int] = mapped_column(Integer, primary_key=True, nullable=False)
   nome = Mapped[str] = mapped_column(String(255), nullable=False)
   sobrenome = Mapped[str] = mapped_column(String(255), nullable=False)
   telefone = Mapped[str] = mapped_column(String(15), nullable=False)
   senha_hash = Mapped[str] = mapped_column(String(255), nullable=False)
-  tipo_usuario = Mapped[FuncoesUsuario] = mapped_column(Enum(FuncoesUsuario), nullable=False)
-  created_at = Mapped[datetime] = mapped_column(DateTime, nullable=False)
+  funcao_usuario = Mapped[FuncoesUsuario] = mapped_column(Enum(FuncoesUsuario), nullable=False)
+  created_at = Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=datetime.now)
