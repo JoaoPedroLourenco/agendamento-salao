@@ -7,7 +7,7 @@ from models.usuario_model import Usuario
 class UserSession(Base):
   __tablename__ = "user_session"
   id_session = Mapped[int] = mapped_column(Integer, primary_key=True, nullable=False)
-  user_id = Mapped[int] = mapped_column(Integer, ForeignKey("Usuario.id_usuario"), nullable=False)
+  user_id = Mapped[int] = mapped_column(Integer, ForeignKey("usuario.id_usuario"), nullable=False)
   token_hash = Mapped[str] = mapped_column(String(255), nullable=False, unique=True)
   created_at = Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
   expired_at = Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

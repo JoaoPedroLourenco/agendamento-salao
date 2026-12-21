@@ -13,9 +13,9 @@ class StatusAgendamento(Enum):
 class Agendamento(Base):
   __tablename__ = "agendamento"
   id_agendamento = Mapped[int] = mapped_column(Integer, primary_key=True, nullable=False)
-  cliente_id = Mapped[int] = mapped_column(Integer, ForeignKey("Usuario.id_usuario"), nullable=False)
+  cliente_id = Mapped[int] = mapped_column(Integer, ForeignKey("usuario.id_usuario"), nullable=False)
   data_agendada = Mapped[datetime] = mapped_column(DateTime, nullable=False)
   status = Mapped[StatusAgendamento] = mapped_column(Enum(StatusAgendamento), nullable=False)
   created_at = Mapped[datetime] = mapped_column(DateTime, nullable=False)
   updated_at = Mapped[datetime] = mapped_column(DateTime, nullable=False)
-  updated_by = Mapped[int] = mapped_column(Integer, ForeignKey("Usuario.id_usuario"), nullable=False)
+  updated_by = Mapped[int] = mapped_column(Integer, ForeignKey("usuario.id_usuario"), nullable=False)
