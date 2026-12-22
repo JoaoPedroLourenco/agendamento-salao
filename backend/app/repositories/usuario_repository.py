@@ -1,9 +1,8 @@
 from sqlalchemy.orm import Session
 
-from models.usuario_model import Usuario as UsuarioModel
+from app.models.usuario_model import Usuario as UsuarioModel
 
 class UsuarioRepository:
-
   def __init__(self, database: Session):
     self.database = database
 
@@ -28,6 +27,12 @@ class UsuarioRepository:
       return True
 
     return False
+
+  # Como o telefone é unique, é utilizado esta função para que não permita duplicatas no front.
+  def buscar_por_telefone(self, telefone: str):
+    return self.database.query(UsuarioModel).filter(
+        UsuarioModel.telefone == telefone
+    ).first()
 
     
   

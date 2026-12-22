@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from models.agendamento_model import Agendamento, StatusAgendamento
+from app.models.agendamento_model import Agendamento, StatusAgendamento
 
 from datetime import datetime
 
@@ -20,7 +20,7 @@ class AgendamentoRepository:
     if not agendamento:
       return False
 
-    agendamento.status == StatusAgendamento.CANCELADO
+    agendamento.status = StatusAgendamento.CANCELADO
 
     self.database.flush()
 
@@ -37,9 +37,13 @@ class AgendamentoRepository:
     agendamento.updated_by = updated_by
 
     self.database.flush()
+    return agendamento
 
   def listar_agendamentos(self):
     return self.database.query(Agendamento).all()
+
+  def buscar_por_id(self, id_agendamento: int):
+    return self.database.query(Agendamento).filter(Agendamento.id_agendamento == id_agendamento).first()
 
   def agendamento_por_cliente(self, id_cliente):
     return self.database.query(Agendamento).filter(Agendamento.cliente_id == id_cliente).all()
